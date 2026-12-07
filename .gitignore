@@ -1,0 +1,5 @@
+# Quarto previews
+*.html
+*_files/
+.quarto/
+.DS_Store
