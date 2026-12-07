@@ -79,6 +79,7 @@ flowchart TD
     classDef agent fill:#161920,stroke:#A9AFBB,color:#ECEEF2
     class P,C,T,L you
     class S,I,M,R,F,D,CI,G,CD agent
+    linkStyle default stroke:#A9AFBB
     linkStyle 1,9,12 stroke:#FF4B3B,color:#FF4B3B
 ```
 
