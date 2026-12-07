@@ -1,0 +1,10 @@
+{
+  "name": "agents-workflow",
+  "description": "Writes your project's AGENTS.md or CLAUDE.md with your way of working, by interviewing you about what the code cannot tell.",
+  "version": "1.0.0",
+  "author": { "name": "Luis Cieza" },
+  "homepage": "https://github.com/luis-cieza-silva/agents-workflow",
+  "repository": "https://github.com/luis-cieza-silva/agents-workflow",
+  "license": "MIT",
+  "keywords": ["agents-md", "claude-md", "workflow", "skill"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "agents-workflow",
+  "owner": { "name": "Luis Cieza" },
+  "plugins": [
+    {
+      "name": "agents-workflow",
+      "source": "./",
+      "description": "Writes your project's AGENTS.md or CLAUDE.md with your way of working, by interviewing you about what the code cannot tell."
+    }
+  ]
+}
