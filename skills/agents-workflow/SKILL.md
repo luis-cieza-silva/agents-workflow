@@ -1,13 +1,14 @@
 ---
 name: agents-workflow
-description: Writes the project's AGENTS.md or CLAUDE.md with the user's way of working (planning, branches, pull requests, issues, verification, documentation and safety) by interviewing them about what the code cannot tell. Use it once per project, when the user asks to create, set up or complete their AGENTS.md or CLAUDE.md, or to write down how they want to work with coding agents.
+description: Writes the project's AGENTS.md with the user's way of working (planning, branches, pull requests, issues, verification, documentation and safety) by interviewing them about what the code cannot tell. Works for Claude Code, Codex, OpenCode, Antigravity and any coding agent that reads AGENTS.md. Use it once per project, when the user asks to create, set up or complete their AGENTS.md or CLAUDE.md, or to write down how they want to work with coding agents.
 ---
 
 # Write the project's working rules
 
-Use this skill once per project. Its job is to write the instructions file that the coding
-agent loads in every session. Tools like `/init` describe the code; this skill adds what the
-code does not say: **how the person wants to work**. Ask only what you cannot deduce from the
+Use this skill once per project. Its job is to write `AGENTS.md`, the rules the coding agent
+loads in every session. It is an open format that most coding agents read, so one file works
+even if the person uses several agents. The agents' `/init` describes the code; this skill
+adds what the code does not say: **how the person wants to work**. Ask only what you cannot deduce from the
 repository.
 
 Talk to the person in their language, and write the file in the language they choose. These
@@ -15,8 +16,9 @@ instructions are in English; the interview and the file do not have to be.
 
 ## 1. Read the repository before asking
 
-Read, if they exist: `AGENTS.md` and `CLAUDE.md` (if there is one, extend it, never replace
-it), the `README`, the dependency file (`package.json`, `pyproject.toml`, etc.) and its
+Read, if they exist: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and other agents' rules files
+(if there is one, start from it and extend it, never replace it), the person's global
+instructions if your agent loads them (reuse what they already decided there), the `README`, the dependency file (`package.json`, `pyproject.toml`, etc.) and its
 scripts, `.github/workflows/` or other CI config, deployment config, the `docs/` folder, the
 default branch, `git log -20` (language and format of commits, author) and `git remote -v`.
 
@@ -24,15 +26,7 @@ Note what you deduce: stack, verification commands (lint, types, tests, build), 
 how it deploys, commit language. Show it in five lines at most and ask the person to correct
 anything wrong. Do not ask it again later.
 
-## 2. Decide which file to write
-
-- `AGENTS.md` exists: extend it.
-- Only `CLAUDE.md` exists: extend it.
-- Neither: ask which agents they use. Only Claude Code: write `CLAUDE.md`. Any other agent,
-  or more than one: write `AGENTS.md`, the file most agents read, and if they also use Claude
-  Code, add a `CLAUDE.md` whose only line is `@AGENTS.md`, so both read the same rules.
-
-## 3. Interview, one block at a time
+## 2. Interview, one block at a time
 
 Rules for asking:
 - One block per turn, four questions at most. If you have a multiple-choice question tool,
@@ -46,7 +40,7 @@ Rules for asking:
 **A. Context**
 - Why does the project exist? One sentence that settles doubts when a choice is unclear
   (for example: "it exists to make money", "it is a portfolio", "it is an internal tool").
-- Do they work alone or in a team? Do other agents touch the repository too?
+- Do they work alone or in a team? Which agents do they use in this project?
 - Which language for the chat, commits, pull requests and the text users see?
 
 **B. Planning**
@@ -94,7 +88,7 @@ Rules for asking:
 - Are there accounts, real data or credentials the agent must never touch, print or commit?
 - What does the agent always ask before doing (delete, migrate, publish, spend)?
 
-## 4. Write the file
+## 3. Write AGENTS.md
 
 - Short: under 150 lines. The file loads in every session, and long files get diluted.
 - One rule per bullet, in the imperative, with its reason in half a line. If the person gave
@@ -103,6 +97,7 @@ Rules for asking:
   repository.
 - Anything that needs more than two lines of explanation goes to `docs/REFERENCE.md`, one
   section per topic, and the file keeps the rule with a link to that section.
+- Nothing specific to one agent: rules that work the same in any of them.
 - What must always hold goes in this file, not in the agent's local memory, which is not
   versioned and nobody else sees.
 
@@ -135,8 +130,18 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
 <accounts, credentials, what to ask first>
 ```
 
+## 4. Make every agent read it
+
+`AGENTS.md` is the single source. Never copy the rules into another file: copies go stale.
+
+- **Claude Code:** create `CLAUDE.md` with one line, `@AGENTS.md`, so it loads the rules.
+- **Any other agent the person uses that does not read `AGENTS.md`:** its own rules file,
+  with one line that points to `AGENTS.md`.
+- If a `CLAUDE.md` or another rules file already existed, its content moves into `AGENTS.md`
+  and that file keeps only the pointer.
+
 ## 5. Show it, then save it
 
-Show the full draft, adjust what the person asks, and only then write the file (and
+Show the full draft, adjust what the person asks, and only then write the files (and
 `docs/REFERENCE.md` if needed). Do not commit without asking. End with one line: when a rule
-changes, change it in the file at that moment, not later.
+changes, change it in `AGENTS.md` at that moment, not later.
