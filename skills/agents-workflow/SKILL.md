@@ -70,7 +70,10 @@ Rules for asking:
 - Which labels, priorities or milestones?
 - Are future ideas discussed before being built? Where is the decision written?
 - Are there tasks only the person can do (accounts, keys, checking screens)? Where are they
-  listed?
+  listed: issues assigned to the person, or a task file? If the repository is public or may
+  become public, recommended: an unversioned task file, because public issues show which
+  accounts, providers and pending steps the project has. If it stays private: issues
+  assigned to the person, which they see from any device.
 
 **E. Verification**
 - Depending on what a change touches, what runs before the pull request? Build with the
