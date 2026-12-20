@@ -90,9 +90,9 @@ flowchart TD
 
 | Paso | Qué hace el agente |
 |---|---|
-| **1. Revisa** | El repositorio: stack, scripts, CI, despliegue, historial de commits y cualquier archivo de reglas que ya tengas (`CLAUDE.md`, `GEMINI.md`…). |
+| **1. Revisa** | El repositorio: stack, scripts, CI, despliegue, historial de commits, quién puede leer el repositorio y cualquier archivo de reglas que ya tengas (`CLAUDE.md`, `GEMINI.md`…). |
 | **2. Confirma** | Te muestra en cinco líneas lo que dedujo, para que lo corrijas. No te lo vuelve a preguntar. |
-| **3. Pregunta** | Un bloque por vez, cuatro preguntas como máximo, con la recomendada primero: contexto, planificación, ramas y pull requests, issues, verificación, CI/CD, documentación y seguridad. Siempre puedes responder «decide tú». |
+| **3. Pregunta** | Un bloque por vez, cuatro preguntas como máximo, con la recomendada primero: contexto, planificación, ramas y pull requests, issues, verificación, CI/CD, documentación, seguridad y qué archivos se versionan. Siempre puedes responder «decide tú». |
 | **4. Escribe** | Te muestra el borrador y solo escribe el `AGENTS.md` cuando lo apruebas. Menos de 150 líneas, una regla por viñeta, con tus palabras. |
 
 Te habla en tu idioma y escribe el archivo en el idioma que elijas.
@@ -110,6 +110,14 @@ copias se desactualizan:
 | Claude Code | `CLAUDE.md` con `@AGENTS.md` |
 
 Si ya tienes un `CLAUDE.md` u otro archivo de reglas, sus reglas pasan al `AGENTS.md`.
+
+## Versionado o no
+
+Estos archivos guardan tus decisiones y a veces datos personales. Tú decides, archivo por
+archivo, cuáles van a git. La skill recomienda dejarlos fuera de un repositorio público o que
+pueda llegar a serlo, y versionarlos en uno que seguirá siendo privado. Si algo se versionó
+por error, te propone cómo arreglarlo, y nunca borra un repositorio ni reescribe el historial
+sin tu confirmación.
 
 ## Qué ganas
 

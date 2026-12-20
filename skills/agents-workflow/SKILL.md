@@ -22,8 +22,12 @@ instructions if your agent loads them (reuse what they already decided there), t
 scripts, `.github/workflows/` or other CI config, deployment config, the `docs/` folder, the
 default branch, `git log -20` (language and format of commits, author) and `git remote -v`.
 
+Also check who can read the repository: its visibility (`gh repo view --json visibility`, or
+the host's equivalent; no remote means it is new or local) and which rules and documentation
+files are already versioned (`git ls-files AGENTS.md CLAUDE.md docs/`, plus `.gitignore`).
+
 Note what you deduce: stack, verification commands (lint, types, tests, build), what CI runs,
-how it deploys, commit language. Show it in five lines at most and ask the person to correct
+how it deploys, commit language, visibility and what is already versioned. Show it in five lines at most and ask the person to correct
 anything wrong. Do not ask it again later.
 
 ## 2. Interview, one block at a time
@@ -87,6 +91,16 @@ Rules for asking:
 **H. Safety**
 - Are there accounts, real data or credentials the agent must never touch, print or commit?
 - What does the agent always ask before doing (delete, migrate, publish, spend)?
+- Which files are versioned: `AGENTS.md`, `CLAUDE.md`, `docs/REFERENCE.md`, the decisions
+  file, design plans, the person's task list, any document with their decisions? Ask file by
+  file: the person decides, whatever the visibility, because even a private repository can
+  have collaborators who should not see some of them. Recommended: if the repository is
+  public or may become public one day, do not version them, since publishing later exposes
+  the whole history; if it stays private and everyone with access may read them, version
+  them. Say what not versioning costs: the file does not reach collaborators, fresh clones or
+  cloud agents, and git does not back it up. In a team, offer a versioned `AGENTS.md` with
+  only the shared rules and a separate unversioned file for the personal ones. In a public
+  repository, issues are public too.
 
 ## 3. Write AGENTS.md
 
@@ -98,8 +112,10 @@ Rules for asking:
 - Anything that needs more than two lines of explanation goes to `docs/REFERENCE.md`, one
   section per topic, and the file keeps the rule with a link to that section.
 - Nothing specific to one agent: rules that work the same in any of them.
-- What must always hold goes in this file, not in the agent's local memory, which is not
-  versioned and nobody else sees.
+- What must always hold goes in this file, not in the agent's local memory, which only that
+  agent sees.
+- The file records what is versioned and what is not, so later documents follow the same
+  decision.
 
 Structure (drop the sections that end up empty; translate the headings to the file's
 language):
@@ -139,9 +155,32 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
   with one line that points to `AGENTS.md`.
 - If a `CLAUDE.md` or another rules file already existed, its content moves into `AGENTS.md`
   and that file keeps only the pointer.
+- A pointer file is versioned or not, like `AGENTS.md`.
 
 ## 5. Show it, then save it
 
 Show the full draft, adjust what the person asks, and only then write the files (and
-`docs/REFERENCE.md` if needed). Do not commit without asking. End with one line: when a rule
-changes, change it in `AGENTS.md` at that moment, not later.
+`docs/REFERENCE.md` if needed). Add the files that are not versioned to `.gitignore` in the
+same step, and say that `.gitignore` shows their names to anyone who can read the
+repository. Do not commit without asking. End with one line: when a rule changes, change it
+in `AGENTS.md` at that moment, not later.
+
+## 6. If something was versioned by mistake
+
+If a file the person does not want versioned is already in git, say so and propose fixes;
+the person chooses. `.gitignore` and `git rm --cached` stop tracking it, but the history
+still holds it.
+
+1. If it holds a credential, rotate it first. Removing it from the history is not enough:
+   it may already have been copied.
+2. Young repository, few commits: delete the remote repository and create it again without
+   the bad commits.
+3. Advanced repository: rename it (for example `project-private`) and keep it private with
+   its history, then create the public repository from scratch with only what should be
+   public. Work goes on in the private one and each change is carried over to the public
+   one.
+4. Or rewrite the history (`git filter-repo`) and force-push. It keeps one repository, but
+   clones, forks and the host's caches may still hold the files.
+
+Deleting a repository and rewriting history cannot be undone: ask for explicit confirmation
+before each, and never do either on your own.

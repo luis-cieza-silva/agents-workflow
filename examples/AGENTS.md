@@ -62,5 +62,8 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
 
 - Never print, commit or paste credentials. They live in `.env.local`, which is not
   versioned.
+- Ana decides, file by file, what is versioned. `AGENTS.md` and `docs/` are versioned
+  because the repository is private and only she has access. Ask before versioning a new
+  document with her decisions or personal data.
 - Use throwaway test accounts, never real user data.
 - Ask before deleting, migrating the production database, publishing or spending money.
