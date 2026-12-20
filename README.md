@@ -89,9 +89,9 @@ flowchart TD
 
 | Step | What the agent does |
 |---|---|
-| **1. Reads** | The repository: stack, scripts, CI, deployment, commit history, and any rules file you already have (`CLAUDE.md`, `GEMINI.md`…). |
+| **1. Reads** | The repository: stack, scripts, CI, deployment, commit history, who can read the repository, and any rules file you already have (`CLAUDE.md`, `GEMINI.md`…). |
 | **2. Confirms** | Shows you what it deduced, in five lines, so you can correct it. It never asks that again. |
-| **3. Interviews** | One block at a time, four questions at most, recommended option first: context, planning, branches and pull requests, issues, verification, CI/CD, documentation, safety. "You decide" is always a valid answer. |
+| **3. Interviews** | One block at a time, four questions at most, recommended option first: context, planning, branches and pull requests, issues, verification, CI/CD, documentation, safety, and which files are versioned. "You decide" is always a valid answer. |
 | **4. Writes** | Shows you the draft and writes `AGENTS.md` only after you approve it. Under 150 lines, one rule per bullet, in your words. |
 
 It talks to you in your language and writes the file in the language you choose.
@@ -108,6 +108,14 @@ instead of a copy, because copies go stale:
 | Claude Code | `CLAUDE.md` containing `@AGENTS.md` |
 
 If you already have a `CLAUDE.md` or another rules file, its rules move into `AGENTS.md`.
+
+## Versioned or not
+
+These files hold your decisions and sometimes personal data. You decide, file by file, which
+ones go into git. The skill recommends keeping them out of a repository that is public or may
+become public, and versioning them in one that stays private. If something was versioned by
+mistake, it proposes fixes, and it never deletes a repository or rewrites history without
+your confirmation.
 
 ## What you get
 
