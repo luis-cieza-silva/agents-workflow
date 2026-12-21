@@ -70,9 +70,10 @@ Rules for asking:
 - Which labels, priorities or milestones?
 - Are future ideas discussed before being built? Where is the decision written?
 - Are there tasks only the person can do (accounts, keys, checking screens)? Where are they
-  listed: issues assigned to the person, or a task file? If the repository is public or may
-  become public, recommended: an unversioned task file, because public issues show which
-  accounts, providers and pending steps the project has. If it stays private: issues
+  listed: issues assigned to the person, or a task file? If the repository is public, may
+  become public, or is shared with teammates or a client, recommended: an unversioned task
+  file, because issues show which accounts, providers and pending steps the project has to
+  everyone with access. If only the person has access and will always have it: issues
   assigned to the person, which they see from any device.
 
 **E. Verification**
@@ -96,14 +97,17 @@ Rules for asking:
 - What does the agent always ask before doing (delete, migrate, publish, spend)?
 - Which files are versioned: `AGENTS.md`, `CLAUDE.md`, `docs/REFERENCE.md`, the decisions
   file, design plans, the person's task list, any document with their decisions? Ask file by
-  file: the person decides, whatever the visibility, because even a private repository can
-  have collaborators who should not see some of them. Recommended: if the repository is
-  public or may become public one day, do not version them, since publishing later exposes
-  the whole history; if it stays private and everyone with access may read them, version
-  them. Say what not versioning costs: the file does not reach collaborators, fresh clones or
-  cloud agents, and git does not back it up. In a team, offer a versioned `AGENTS.md` with
-  only the shared rules and a separate unversioned file for the personal ones. In a public
-  repository, issues are public too.
+  file: the person decides. Visibility is not the only thing that matters. A private
+  repository can be shared with teammates, can gain collaborators later, or can be handed
+  to a client with its whole history, and anything versioned stays in that history even
+  after the file is deleted. Ask who can or will be able to read the repository: only the
+  person, teammates, a client, the public. Recommended: keep local whatever the person would
+  not want another person to read, which is the default unless everyone who has access or
+  may get it later can see it. Version only what is safe to show to all of them. Say what not
+  versioning costs: the file does not reach collaborators, fresh clones or cloud agents, and
+  git does not back it up (suggest a copy outside the repository). In a team, offer a
+  versioned `AGENTS.md` with only the shared rules and a separate unversioned file for the
+  personal ones. In a public repository, issues are public too.
 
 ## 3. Write AGENTS.md
 

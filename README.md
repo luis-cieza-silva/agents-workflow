@@ -112,8 +112,9 @@ If you already have a `CLAUDE.md` or another rules file, its rules move into `AG
 ## Versioned or not
 
 These files hold your decisions and sometimes personal data. You decide, file by file, which
-ones go into git. The skill recommends keeping them out of a repository that is public or may
-become public, and versioning them in one that stays private. If something was versioned by
+ones go into git. Even a private repository may be shared with teammates or handed to a client
+with its whole history, so the skill recommends keeping local whatever you would not want
+another person to read, and versioning only what is safe for everyone who has or may get access. If something was versioned by
 mistake, it proposes fixes, and it never deletes a repository or rewrites history without
 your confirmation.
 

@@ -114,8 +114,10 @@ Si ya tienes un `CLAUDE.md` u otro archivo de reglas, sus reglas pasan al `AGENT
 ## Versionado o no
 
 Estos archivos guardan tus decisiones y a veces datos personales. Tú decides, archivo por
-archivo, cuáles van a git. La skill recomienda dejarlos fuera de un repositorio público o que
-pueda llegar a serlo, y versionarlos en uno que seguirá siendo privado. Si algo se versionó
+archivo, cuáles van a git. Incluso un repositorio privado puede compartirse con compañeros o
+entregarse a un cliente con todo su historial, así que la skill recomienda mantener en local lo
+que no quieras que lea otra persona, y versionar solo lo que sea seguro para todos los que tienen
+o puedan llegar a tener acceso. Si algo se versionó
 por error, te propone cómo arreglarlo, y nunca borra un repositorio ni reescribe el historial
 sin tu confirmación.
 
