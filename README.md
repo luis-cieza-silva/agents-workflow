@@ -91,7 +91,7 @@ flowchart TD
 |---|---|
 | **1. Reads** | The repository: stack, scripts, CI, deployment, commit history, who can read the repository, and any rules file you already have (`CLAUDE.md`, `GEMINI.md`…). |
 | **2. Confirms** | Shows you what it deduced, in five lines, so you can correct it. It never asks that again. |
-| **3. Interviews** | One block at a time, four questions at most, recommended option first: context, planning, branches and pull requests, issues, verification, CI/CD, documentation, safety, and which files are versioned. "You decide" is always a valid answer. |
+| **3. Interviews** | One block at a time, four questions at most, recommended option first: the goal in one short line, planning and how to avoid building more than needed, branches and pull requests, issues, verification, CI/CD, documentation, safety, and which files are versioned. "You decide" is always a valid answer. |
 | **4. Writes** | Shows you the draft and writes `AGENTS.md` only after you approve it. Under 150 lines, one rule per bullet, in your words. |
 
 It talks to you in your language and writes the file in the language you choose.
@@ -120,6 +120,8 @@ your confirmation.
 
 ## What you get
 
+- **A clear goal:** one short line you agree on, so the agent does not drift, and a result to
+  check at the end of each stage.
 - **Less rework:** doubts are settled before the code, not after.
 - **Context that survives:** loose ends become issues, not chat messages that get lost.
 - **You know why:** decisions are written when they are made.

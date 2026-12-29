@@ -92,7 +92,7 @@ flowchart TD
 |---|---|
 | **1. Revisa** | El repositorio: stack, scripts, CI, despliegue, historial de commits, quién puede leer el repositorio y cualquier archivo de reglas que ya tengas (`CLAUDE.md`, `GEMINI.md`…). |
 | **2. Confirma** | Te muestra en cinco líneas lo que dedujo, para que lo corrijas. No te lo vuelve a preguntar. |
-| **3. Pregunta** | Un bloque por vez, cuatro preguntas como máximo, con la recomendada primero: contexto, planificación, ramas y pull requests, issues, verificación, CI/CD, documentación, seguridad y qué archivos se versionan. Siempre puedes responder «decide tú». |
+| **3. Pregunta** | Un bloque por vez, cuatro preguntas como máximo, con la recomendada primero: el objetivo en una línea corta, planificación y cómo no construir de más, ramas y pull requests, issues, verificación, CI/CD, documentación, seguridad y qué archivos se versionan. Siempre puedes responder «decide tú». |
 | **4. Escribe** | Te muestra el borrador y solo escribe el `AGENTS.md` cuando lo apruebas. Menos de 150 líneas, una regla por viñeta, con tus palabras. |
 
 Te habla en tu idioma y escribe el archivo en el idioma que elijas.
@@ -123,6 +123,8 @@ sin tu confirmación.
 
 ## Qué ganas
 
+- **Un objetivo claro:** una línea corta que tú apruebas, para que el agente no se desvíe, y un
+  resultado que revisar al cerrar cada etapa.
 - **Menos retrabajo:** las dudas se resuelven antes de programar, no después.
 - **El contexto no se pierde:** cada pendiente queda en un issue, no en un mensaje del chat.
 - **Sabes por qué se hizo cada cosa:** las decisiones se escriben al tomarlas.
