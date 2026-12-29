@@ -3,10 +3,23 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
 <!-- Example output of the agents-workflow skill, for a fictional web app built by one person.
      Yours will have your own answers, commands and lessons. -->
 
+## Goal
+
+**It helps owners of small bakeries to take orders for the next day, because today they lose
+them among chat messages.**
+
+- MVP: a page where a customer orders and pays, and a list of tomorrow's orders. Everything
+  else is a future idea.
+- Before each task, say in one sentence how it serves the goal. If it does not, say so and
+  ask; if Ana wants it, do it without insisting.
+- Recommend trying the MVP with one real bakery before adding more. If Ana goes on anyway, say
+  the risk once, write it in `docs/DECISIONS.md` and build it.
+- Only Ana changes the goal. Write down the change with its date and reason.
+
 ## Basics
 
-- The project exists to make money. When a choice is unclear, pick what helps attract,
-  convert or keep paying users, and say so when something does not.
+- The project has to make money. When a choice is unclear, pick what helps attract, convert or
+  keep paying users.
 - Chat in Spanish; commits, pull requests and issues in Spanish prose; the closing keyword in
   English (`Closes #12`), or the issue stays open.
 - Commits as Ana Pérez <ana@example.com>. The deploy rejects any other author.
@@ -19,6 +32,17 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
 - Minor decisions (names, file layout, small refactors) are yours; report them in the pull
   request.
 - The agreed plan becomes GitHub issues. Usually one issue is one pull request.
+- At the end of each stage, show a result Ana can see or try, in plain words, ask if it is
+  still what she wants, and wait for her answer.
+- Before code, say what the person needs, with an example of what goes in and what comes out.
+  Start with the simplest flow; each extra step names the real case that needs it.
+- Before fixing a step, ask whether the step is needed.
+- If it works and the result was checked, leave it. That it runs is not enough.
+- Before closing, say what can be removed. Remove it only if a check shows that nothing gets
+  worse, and never remove a feature Ana did not ask to remove.
+- Before something large: who needs it, how they solve it today, what result would make us
+  stop, and the cheapest test that could prove the idea wrong.
+- If Ana does not understand an explanation, look for a simpler solution first.
 
 ## Branches and pull requests
 

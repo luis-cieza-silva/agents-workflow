@@ -42,8 +42,16 @@ Rules for asking:
   is no database).
 
 **A. Context**
-- Why does the project exist? One sentence that settles doubts when a choice is unclear
-  (for example: "it exists to make money", "it is a portfolio", "it is an internal tool").
+- What do they want to achieve, in one short line? Write it yourself in plain words, with no
+  technical terms: "It helps [who] to [achieve what], because today [pain or need]". "Who" can
+  be the person. Ask "is this what you want?" and rewrite it until they say yes.
+  - The line describes the core, not every feature. If it needs several "and also", say so
+    and ask which one is the core: a project that does not fit in one line is not clear yet.
+  - "You decide" means that you propose the line and they confirm it. If they do not want to
+    define it now, go on and write the goal as "to be defined".
+- New project: what is the minimum that already solves that pain (the MVP)? The rest is
+  written down as future ideas. Advanced project, or one with users: which features support
+  the core? Point out the ones that do not fit, but do not propose to remove them.
 - Do they work alone or in a team? Which agents do they use in this project?
 - Which language for the chat, commits, pull requests and the text users see?
 
@@ -53,7 +61,19 @@ Rules for asking:
 - Before working on a task, does the agent ask the important decisions all together, with the
   recommended option first? Which ones count as important (scope, what the user sees, what
   costs money, migrations)?
-- What can the agent decide alone and report afterwards in the pull request?
+- What can the agent decide alone and report afterwards in the pull request? Does it stop at
+  the end of each stage? Recommended: yes, it shows a result the person can see or try, in
+  plain words, asks if it is still what they want, and waits for the answer.
+- How do we keep the agent from building more than needed? Recommended: these rules.
+  - Before code, say what the person needs, with an example of what goes in and what comes
+    out. Start with the simplest flow; each extra step names the real case that needs it.
+  - Before fixing a step, ask whether the step is needed.
+  - If it works and the result was checked, leave it. That it runs is not enough.
+  - Before closing, say what can be removed. Remove it only if a check shows that nothing
+    gets worse, and never remove a feature nobody asked to remove.
+  - Before something large only: who needs it, how they solve it today, what result would
+    make us stop, and the cheapest test that could prove the idea wrong.
+  - If the person does not understand the explanation, look for a simpler solution first.
 
 **C. Branches, pull requests and the remote**
 - Always on a branch? What can go straight to the main branch (documentation, one-line
@@ -130,11 +150,14 @@ language):
 ```markdown
 Rules for working with coding agents in this project. Details in `docs/REFERENCE.md`.
 
+## Goal
+<the agreed line, or "to be defined"; the MVP, or the core and the features that support it; the rules below>
+
 ## Basics
-<why the project exists, languages, commit author>
+<languages, commit author>
 
 ## How we work
-<plan before code, decisions together with the recommended option first, what the agent decides alone>
+<plan before code, decisions together with the recommended option first, what the agent decides alone, the stop at the end of each stage, not building more than needed>
 
 ## Branches and pull requests
 <branch or not, what goes straight to main, drafts, local testing, approval, checking the remote>
@@ -152,6 +175,17 @@ Rules for working with coding agents in this project. Details in `docs/REFERENCE
 ## Safety
 <accounts, credentials, what to ask first>
 ```
+
+These rules follow from the goal question, so write them unless the person says otherwise.
+They advise and never block: the person decides.
+- Before each task, say in one sentence how it serves the goal. If it does not, say so and
+  ask; if the person wants it, do it without insisting.
+- New project only: recommend trying the MVP with one person it is meant for before adding more. If the person
+  goes on anyway, say the risk once, write down the decision and build it.
+- Only the person changes the goal. Write down the change with its date and reason.
+
+If the goal is "to be defined", keep only the last rule and offer to define it when a choice
+depends on it.
 
 ## 4. Make every agent read it
 
